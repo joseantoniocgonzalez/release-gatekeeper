@@ -17,23 +17,23 @@ final class ReleaseGatekeeper
         $errors = [];
 
         if (!$deployment->testsPassed) {
-            $errors[] = 'Tests must be passed before approving the deployment.';
+            $errors[] = 'Los tests deben estar superados antes de aprobar el despliegue.';
         }
 
         if (trim($deployment->rollbackPlan) === '') {
-            $errors[] = 'Rollback plan must be defined before approving the deployment.';
+            $errors[] = 'Debe existir un plan de rollback antes de aprobar el despliegue.';
         }
 
         if ($deployment->databaseMigrationRequired && !$deployment->databaseMigrationReviewed) {
-            $errors[] = 'Database migration must be reviewed before approving the deployment.';
+            $errors[] = 'La migración de base de datos debe estar revisada antes de aprobar el despliegue.';
         }
 
         if ($deployment->configChangesRequired && !$deployment->configChangesReviewed) {
-            $errors[] = 'Configuration changes must be reviewed before approving the deployment.';
+            $errors[] = 'Los cambios de configuración deben estar revisados antes de aprobar el despliegue.';
         }
 
         if (!$deployment->monitoringChecked) {
-            $errors[] = 'Monitoring must be checked before approving the deployment.';
+            $errors[] = 'La monitorización debe estar comprobada antes de aprobar el despliegue.';
         }
 
         return $errors;
@@ -52,7 +52,7 @@ final class ReleaseGatekeeper
     public function deploymentErrors(DeploymentRequest $deployment): array
     {
         if ($deployment->status !== DeploymentStatus::READY) {
-            return ['Deployment can only be executed when the request is READY.'];
+            return ['El despliegue solo puede ejecutarse cuando la solicitud está en estado READY.'];
         }
 
         return [];
@@ -64,7 +64,7 @@ final class ReleaseGatekeeper
     public function rollbackErrors(DeploymentRequest $deployment): array
     {
         if ($deployment->status !== DeploymentStatus::DEPLOYED) {
-            return ['Rollback can only be executed after a deployment has been completed.'];
+            return ['Solo se puede hacer rollback después de un despliegue completado.'];
         }
 
         return [];

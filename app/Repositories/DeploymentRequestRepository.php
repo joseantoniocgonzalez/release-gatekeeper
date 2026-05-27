@@ -54,6 +54,70 @@ final class DeploymentRequestRepository
         return DeploymentRequest::fromDatabaseRow($row);
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
+    public function create(array $data): int
+    {
+        $statement = $this->pdo->prepare(
+            "INSERT INTO deployment_requests (
+                title,
+                service_name,
+                environment,
+                version,
+                description,
+                status,
+                tests_passed,
+                rollback_plan,
+                database_migration_required,
+                database_migration_reviewed,
+                config_changes_required,
+                config_changes_reviewed,
+                monitoring_checked,
+                created_at,
+                updated_at,
+                deployed_at,
+                rolled_back_at
+            ) VALUES (
+                :title,
+                :service_name,
+                :environment,
+                :version,
+                :description,
+                :status,
+                :tests_passed,
+                :rollback_plan,
+                :database_migration_required,
+                :database_migration_reviewed,
+                :config_changes_required,
+                :config_changes_reviewed,
+                :monitoring_checked,
+                datetime('now'),
+                datetime('now'),
+                NULL,
+                NULL
+            )"
+        );
+
+        $statement->execute([
+            'title' => $data['title'],
+            'service_name' => $data['service_name'],
+            'environment' => $data['environment'],
+            'version' => $data['version'],
+            'description' => $data['description'],
+            'status' => DeploymentStatus::DRAFT->value,
+            'tests_passed' => $data['tests_passed'],
+            'rollback_plan' => $data['rollback_plan'],
+            'database_migration_required' => $data['database_migration_required'],
+            'database_migration_reviewed' => $data['database_migration_reviewed'],
+            'config_changes_required' => $data['config_changes_required'],
+            'config_changes_reviewed' => $data['config_changes_reviewed'],
+            'monitoring_checked' => $data['monitoring_checked'],
+        ]);
+
+        return (int) $this->pdo->lastInsertId();
+    }
+
     public function updateStatus(int $id, DeploymentStatus $status): void
     {
         $statement = $this->pdo->prepare(

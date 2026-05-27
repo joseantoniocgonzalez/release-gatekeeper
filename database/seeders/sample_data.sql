@@ -18,11 +18,11 @@ INSERT INTO deployment_requests (
     rolled_back_at
 ) VALUES
 (
-    'Prepare billing API release',
+    'Preparar despliegue de billing API',
     'billing-api',
     'staging',
     '1.4.0',
-    'Deployment request still being prepared by the team.',
+    'Solicitud de despliegue todavía en preparación por el equipo.',
     'DRAFT',
     0,
     '',
@@ -37,11 +37,11 @@ INSERT INTO deployment_requests (
     NULL
 ),
 (
-    'Deploy customer portal hotfix',
+    'Desplegar hotfix del portal de clientes',
     'customer-portal',
     'production',
     '2.8.3',
-    'Critical hotfix blocked because tests and rollback plan are missing.',
+    'Hotfix crítico bloqueado porque faltan tests y plan de rollback.',
     'BLOCKED',
     0,
     '',
@@ -56,14 +56,14 @@ INSERT INTO deployment_requests (
     NULL
 ),
 (
-    'Release inventory worker',
+    'Publicar inventory worker',
     'inventory-worker',
     'production',
     '3.1.0',
-    'Background worker release with all required technical checks completed.',
+    'Despliegue del worker con todos los controles técnicos requeridos completados.',
     'READY',
     1,
-    'Redeploy previous container image inventory-worker:3.0.9 and restart worker queue.',
+    'Redesplegar la imagen anterior inventory-worker:3.0.9 y reiniciar la cola del worker.',
     1,
     1,
     0,
@@ -75,14 +75,14 @@ INSERT INTO deployment_requests (
     NULL
 ),
 (
-    'Deploy reporting dashboard',
+    'Desplegar panel de reporting',
     'reporting-dashboard',
     'production',
     '5.2.1',
-    'Dashboard deployment already completed successfully.',
+    'Despliegue del panel completado correctamente.',
     'DEPLOYED',
     1,
-    'Redeploy reporting-dashboard:5.2.0 and clear generated asset cache.',
+    'Redesplegar reporting-dashboard:5.2.0 y limpiar la caché de assets generados.',
     0,
     0,
     1,
@@ -94,14 +94,14 @@ INSERT INTO deployment_requests (
     NULL
 ),
 (
-    'Rollback search service release',
+    'Rollback del servicio de búsqueda',
     'search-service',
     'production',
     '4.0.0',
-    'Release was deployed and then rolled back after validation problems.',
+    'El despliegue se completó y después se hizo rollback por problemas de validación.',
     'ROLLED_BACK',
     1,
-    'Restore search-service:3.9.7 and rebuild search indexes from the previous snapshot.',
+    'Restaurar search-service:3.9.7 y reconstruir los índices desde el snapshot anterior.',
     1,
     1,
     1,
