@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Controllers\DeploymentApiController;
 use App\Controllers\DeploymentWebController;
 use App\Repositories\DeploymentRequestRepository;
 use App\Services\DeploymentWorkflow;
@@ -32,6 +33,12 @@ $deploymentController = new DeploymentWebController(
     view: $view,
 );
 
+$apiController = new DeploymentApiController(
+    repository: $repository,
+    gatekeeper: $gatekeeper,
+    workflow: $workflow,
+);
+
 $app->get('/', [$deploymentController, 'index']);
 $app->get('/deployments/new', [$deploymentController, 'create']);
 $app->post('/deployments', [$deploymentController, 'store']);
@@ -39,5 +46,11 @@ $app->get('/deployments/{id:[0-9]+}', [$deploymentController, 'show']);
 $app->post('/deployments/{id:[0-9]+}/review', [$deploymentController, 'review']);
 $app->post('/deployments/{id:[0-9]+}/deploy', [$deploymentController, 'deploy']);
 $app->post('/deployments/{id:[0-9]+}/rollback', [$deploymentController, 'rollback']);
+
+$app->get('/api/deployments', [$apiController, 'index']);
+$app->get('/api/deployments/{id:[0-9]+}', [$apiController, 'show']);
+$app->post('/api/deployments/{id:[0-9]+}/review', [$apiController, 'review']);
+$app->post('/api/deployments/{id:[0-9]+}/deploy', [$apiController, 'deploy']);
+$app->post('/api/deployments/{id:[0-9]+}/rollback', [$apiController, 'rollback']);
 
 $app->run();
