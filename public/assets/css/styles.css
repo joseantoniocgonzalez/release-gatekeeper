@@ -465,3 +465,17 @@ textarea {
         align-items: flex-start;
     }
 }
+
+.preset-box {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    background: #fbfcfd;
+    margin-bottom: 18px;
+}
+
+.form-help {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}

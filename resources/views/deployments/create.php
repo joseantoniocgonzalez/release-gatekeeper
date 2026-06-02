@@ -21,8 +21,29 @@ $checked = static fn (string $key): string => isset($old[$key]) ? 'checked' : ''
     <div class="panel__header">
         <div>
             <h2>Nueva solicitud</h2>
-            <p>Registra una solicitud de despliegue con sus controles técnicos iniciales.</p>
+            <p>Elige una plantilla para probar la aplicación o rellena los campos manualmente.</p>
         </div>
+    </div>
+
+    <div class="preset-box">
+        <p class="form-help">
+            Las plantillas son escenarios de prueba para comprobar el flujo de revisión, despliegue y rollback.
+        </p>
+
+        <label>
+            <span>Plantilla de prueba</span>
+            <select data-preset-select>
+                <option value="">Selecciona una plantilla</option>
+                <option value="payments-ready">Despliegue correcto de API de pagos</option>
+                <option value="customer-blocked">Hotfix bloqueado sin rollback</option>
+                <option value="worker-ready">Worker listo para producción</option>
+                <option value="migration-pending">Despliegue con migración pendiente</option>
+                <option value="config-pending">Despliegue con configuración pendiente</option>
+                <option value="auth-ready">Servicio de autenticación listo</option>
+                <option value="reporting-staging">Panel de reporting en staging</option>
+                <option value="search-incomplete">Despliegue incompleto para pruebas</option>
+            </select>
+        </label>
     </div>
 
     <form class="form" method="post" action="/deployments">
@@ -118,3 +139,5 @@ $checked = static fn (string $key): string => isset($old[$key]) ? 'checked' : ''
         </div>
     </form>
 </section>
+
+<script src="/assets/js/deployment-presets.js"></script>
