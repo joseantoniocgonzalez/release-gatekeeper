@@ -29,7 +29,7 @@ final class DeploymentWebController
         $html = $this->view->render('deployments/index', [
             'deployments' => $deployments,
             'gatekeeper' => $this->gatekeeper,
-            'pageTitle' => 'Solicitudes de despliegue',
+            'pageTitle' => 'Deployment requests',
         ]);
 
         $response->getBody()->write($html);
@@ -40,7 +40,7 @@ final class DeploymentWebController
     public function create(Request $request, Response $response): Response
     {
         $html = $this->view->render('deployments/create', [
-            'pageTitle' => 'Nueva solicitud de despliegue',
+            'pageTitle' => 'New deployment request',
             'error' => null,
             'old' => [],
         ]);
@@ -63,8 +63,8 @@ final class DeploymentWebController
 
         if ($title === '' || $serviceName === '' || $environment === '' || $version === '' || $description === '') {
             $html = $this->view->render('deployments/create', [
-                'pageTitle' => 'Nueva solicitud de despliegue',
-                'error' => 'Título, servicio, entorno, versión y descripción son obligatorios.',
+                'pageTitle' => 'New deployment request',
+                'error' => 'Title, service, environment, version and description are required.',
                 'old' => $data,
             ]);
 
@@ -89,7 +89,7 @@ final class DeploymentWebController
         ]);
 
         return $response
-            ->withHeader('Location', '/deployments/' . $id . '?notice=Solicitud creada')
+            ->withHeader('Location', '/deployments/' . $id . '?notice=Deployment request created')
             ->withStatus(302);
     }
 
@@ -103,7 +103,7 @@ final class DeploymentWebController
         if ($deployment === null) {
             $response->getBody()->write(
                 $this->view->render('not-found', [
-                    'pageTitle' => 'Solicitud no encontrada',
+                    'pageTitle' => 'Deployment request not found',
                 ])
             );
 
@@ -135,7 +135,7 @@ final class DeploymentWebController
         $deployment = $this->workflow->review((int) $args['id']);
 
         return $response
-            ->withHeader('Location', '/deployments/' . $deployment->id . '?notice=Controles revisados')
+            ->withHeader('Location', '/deployments/' . $deployment->id . '?notice=Deployment gates reviewed')
             ->withStatus(302);
     }
 
@@ -148,7 +148,7 @@ final class DeploymentWebController
             $deployment = $this->workflow->deploy((int) $args['id']);
 
             return $response
-                ->withHeader('Location', '/deployments/' . $deployment->id . '?notice=Despliegue completado')
+                ->withHeader('Location', '/deployments/' . $deployment->id . '?notice=Deployment completed')
                 ->withStatus(302);
         } catch (InvalidDeploymentTransition $exception) {
             return $response
@@ -166,7 +166,7 @@ final class DeploymentWebController
             $deployment = $this->workflow->rollback((int) $args['id']);
 
             return $response
-                ->withHeader('Location', '/deployments/' . $deployment->id . '?notice=Rollback completado')
+                ->withHeader('Location', '/deployments/' . $deployment->id . '?notice=Rollback completed')
                 ->withStatus(302);
         } catch (InvalidDeploymentTransition $exception) {
             return $response

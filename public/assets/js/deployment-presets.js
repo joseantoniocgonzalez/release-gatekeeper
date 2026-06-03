@@ -1,11 +1,11 @@
 const presets = {
     "payments-ready": {
-        title: "Desplegar API de pagos",
+        title: "Deploy payments API",
         service_name: "payments-api",
         environment: "production",
         version: "1.2.0",
-        description: "Solicitud de despliegue de la nueva versión del servicio de pagos.",
-        rollback_plan: "Restaurar la imagen payments-api:1.1.9 y reiniciar el servicio.",
+        description: "Deployment request for the new version of the payments service.",
+        rollback_plan: "Restore payments-api:1.1.9 and restart the service.",
         tests_passed: true,
         database_migration_required: false,
         database_migration_reviewed: false,
@@ -14,11 +14,11 @@ const presets = {
         monitoring_checked: true
     },
     "customer-blocked": {
-        title: "Desplegar hotfix del portal de clientes",
+        title: "Deploy customer portal hotfix",
         service_name: "customer-portal",
         environment: "production",
         version: "2.8.4",
-        description: "Hotfix urgente del portal de clientes pendiente de completar controles críticos.",
+        description: "Urgent customer portal hotfix pending critical release checks.",
         rollback_plan: "",
         tests_passed: false,
         database_migration_required: false,
@@ -28,12 +28,12 @@ const presets = {
         monitoring_checked: true
     },
     "worker-ready": {
-        title: "Publicar inventory worker",
+        title: "Release inventory worker",
         service_name: "inventory-worker",
         environment: "production",
         version: "3.2.0",
-        description: "Despliegue del worker de inventario con los controles técnicos principales completados.",
-        rollback_plan: "Redesplegar inventory-worker:3.1.0 y reiniciar la cola de trabajos.",
+        description: "Inventory worker release with the main technical checks completed.",
+        rollback_plan: "Redeploy inventory-worker:3.1.0 and restart the job queue.",
         tests_passed: true,
         database_migration_required: false,
         database_migration_reviewed: false,
@@ -42,12 +42,12 @@ const presets = {
         monitoring_checked: true
     },
     "migration-pending": {
-        title: "Actualizar billing API con migración pendiente",
+        title: "Update billing API with pending migration",
         service_name: "billing-api",
         environment: "production",
         version: "1.5.0",
-        description: "Despliegue con migración de base de datos pendiente de revisión técnica.",
-        rollback_plan: "Restaurar billing-api:1.4.0 y revertir la migración mediante script rollback_1_5_0.sql.",
+        description: "Deployment with a database migration pending technical review.",
+        rollback_plan: "Restore billing-api:1.4.0 and revert the migration using rollback_1_5_0.sql.",
         tests_passed: true,
         database_migration_required: true,
         database_migration_reviewed: false,
@@ -56,12 +56,12 @@ const presets = {
         monitoring_checked: true
     },
     "config-pending": {
-        title: "Actualizar notification service",
+        title: "Update notification service",
         service_name: "notification-service",
         environment: "staging",
         version: "0.9.0",
-        description: "Despliegue con cambios de configuración pendientes de revisión.",
-        rollback_plan: "Restaurar notification-service:0.8.7 y recuperar la configuración anterior.",
+        description: "Deployment with configuration changes pending review.",
+        rollback_plan: "Restore notification-service:0.8.7 and recover the previous configuration.",
         tests_passed: true,
         database_migration_required: false,
         database_migration_reviewed: false,
@@ -70,12 +70,12 @@ const presets = {
         monitoring_checked: true
     },
     "auth-ready": {
-        title: "Desplegar authentication service",
+        title: "Deploy authentication service",
         service_name: "authentication-service",
         environment: "production",
         version: "4.4.1",
-        description: "Despliegue del servicio de autenticación con tests, rollback y monitorización revisados.",
-        rollback_plan: "Restaurar authentication-service:4.4.0 y reiniciar los pods del servicio.",
+        description: "Authentication service deployment with tests, rollback and monitoring reviewed.",
+        rollback_plan: "Restore authentication-service:4.4.0 and restart the service pods.",
         tests_passed: true,
         database_migration_required: false,
         database_migration_reviewed: false,
@@ -84,12 +84,12 @@ const presets = {
         monitoring_checked: true
     },
     "reporting-staging": {
-        title: "Desplegar panel de reporting en staging",
+        title: "Deploy reporting dashboard to staging",
         service_name: "reporting-dashboard",
         environment: "staging",
         version: "5.3.0",
-        description: "Validación previa del panel de reporting en entorno de staging.",
-        rollback_plan: "Volver a reporting-dashboard:5.2.1 y limpiar la caché de assets.",
+        description: "Pre-release validation of the reporting dashboard in staging.",
+        rollback_plan: "Return to reporting-dashboard:5.2.1 and clear the asset cache.",
         tests_passed: true,
         database_migration_required: false,
         database_migration_reviewed: false,
@@ -98,11 +98,11 @@ const presets = {
         monitoring_checked: true
     },
     "search-incomplete": {
-        title: "Preparar despliegue de search service",
+        title: "Prepare search service deployment",
         service_name: "search-service",
         environment: "production",
         version: "4.1.0",
-        description: "Solicitud incompleta para comprobar cómo la aplicación bloquea un despliegue sin controles suficientes.",
+        description: "Incomplete request used to check how the application blocks a deployment without enough release checks.",
         rollback_plan: "",
         tests_passed: false,
         database_migration_required: true,

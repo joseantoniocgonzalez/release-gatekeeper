@@ -12,12 +12,12 @@ use App\Services\ReleaseGatekeeper;
 <section class="panel">
     <div class="panel__header">
         <div>
-            <h2>Cola de despliegues</h2>
-            <p>Solicitudes actuales y estado de sus controles técnicos.</p>
+            <h2>Deployment queue</h2>
+            <p>Current deployment requests and their technical gate status.</p>
         </div>
         <div class="panel-actions">
-            <a class="button" href="/deployments/new">Nueva solicitud</a>
-            <span class="counter"><?= count($deployments) ?> solicitudes</span>
+            <a class="button" href="/deployments/new">New request</a>
+            <span class="counter"><?= count($deployments) ?> requests</span>
         </div>
     </div>
 
@@ -34,7 +34,7 @@ use App\Services\ReleaseGatekeeper;
                             ·
                             <?= htmlspecialchars($deployment->environment, ENT_QUOTES, 'UTF-8') ?>
                             ·
-                            versión <?= htmlspecialchars($deployment->version, ENT_QUOTES, 'UTF-8') ?>
+                            version <?= htmlspecialchars($deployment->version, ENT_QUOTES, 'UTF-8') ?>
                         </p>
                     </div>
 
@@ -52,11 +52,11 @@ use App\Services\ReleaseGatekeeper;
                         <?php endforeach; ?>
                     </ul>
                 <?php else: ?>
-                    <p class="success">Todos los controles de aprobación están cumplidos.</p>
+                    <p class="success">All approval gates are satisfied.</p>
                 <?php endif; ?>
 
                 <p class="card-actions">
-                    <a class="button" href="/deployments/<?= (int) $deployment->id ?>">Ver detalle</a>
+                    <a class="button" href="/deployments/<?= (int) $deployment->id ?>">View details</a>
                 </p>
             </article>
         <?php endforeach; ?>

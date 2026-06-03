@@ -21,7 +21,7 @@ $title = $pageTitle ?? 'Release Gatekeeper';
             <h1><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></h1>
         </div>
         <p class="site-header__summary">
-            Controles técnicos para solicitudes de despliegue.
+            Technical release gates for deployment requests.
         </p>
     </header>
 

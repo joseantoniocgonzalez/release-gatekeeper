@@ -4,7 +4,7 @@ declare(strict_types=1);
 ?>
 
 <section class="panel">
-    <h2>Solicitud de despliegue no encontrada</h2>
-    <p>La solicitud de despliegue indicada no existe.</p>
-    <p><a class="button" href="/">Volver a la cola de despliegues</a></p>
+    <h2>Deployment request not found</h2>
+    <p>The requested deployment does not exist.</p>
+    <p><a class="button" href="/">Back to deployment queue</a></p>
 </section>

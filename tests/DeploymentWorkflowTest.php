@@ -139,14 +139,14 @@ final class DeploymentWorkflowTest extends TestCase
     private function insertDeployment(PDO $pdo, array $overrides = []): int
     {
         $data = array_merge([
-            'title' => 'Solicitud de prueba workflow',
+            'title' => 'Workflow test deployment request',
             'service_name' => 'workflow-service',
             'environment' => 'production',
             'version' => '1.0.0',
-            'description' => 'Solicitud usada para probar transiciones de estado.',
+            'description' => 'Deployment request used to test state transitions.',
             'status' => DeploymentStatus::DRAFT->value,
             'tests_passed' => 1,
-            'rollback_plan' => 'Restaurar la versión anterior y reiniciar el servicio.',
+            'rollback_plan' => 'Restore the previous version and restart the service.',
             'database_migration_required' => 0,
             'database_migration_reviewed' => 0,
             'config_changes_required' => 0,

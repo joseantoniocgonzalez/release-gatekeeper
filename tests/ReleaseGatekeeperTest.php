@@ -15,7 +15,7 @@ final class ReleaseGatekeeperTest extends TestCase
     {
         $deployment = $this->deployment(
             testsPassed: false,
-            rollbackPlan: 'Restaurar la versión anterior.',
+            rollbackPlan: 'Restore the previous version.',
             monitoringChecked: true,
         );
 
@@ -24,7 +24,7 @@ final class ReleaseGatekeeperTest extends TestCase
         self::assertFalse($gatekeeper->canApprove($deployment));
         self::assertSame(DeploymentStatus::BLOCKED, $gatekeeper->approvalStatus($deployment));
         self::assertContains(
-            'Los tests deben estar superados antes de aprobar el despliegue.',
+            'Tests must be passed before approving the deployment.',
             $gatekeeper->approvalErrors($deployment)
         );
     }
@@ -42,7 +42,7 @@ final class ReleaseGatekeeperTest extends TestCase
         self::assertFalse($gatekeeper->canApprove($deployment));
         self::assertSame(DeploymentStatus::BLOCKED, $gatekeeper->approvalStatus($deployment));
         self::assertContains(
-            'Debe existir un plan de rollback antes de aprobar el despliegue.',
+            'Rollback plan must be defined before approving the deployment.',
             $gatekeeper->approvalErrors($deployment)
         );
     }
@@ -51,7 +51,7 @@ final class ReleaseGatekeeperTest extends TestCase
     {
         $deployment = $this->deployment(
             testsPassed: true,
-            rollbackPlan: 'Restaurar la imagen anterior y reiniciar el servicio.',
+            rollbackPlan: 'Restore the previous image and restart the service.',
             databaseMigrationRequired: true,
             databaseMigrationReviewed: true,
             configChangesRequired: true,
@@ -91,7 +91,7 @@ final class ReleaseGatekeeperTest extends TestCase
     private function deployment(
         DeploymentStatus $status = DeploymentStatus::DRAFT,
         bool $testsPassed = true,
-        string $rollbackPlan = 'Restaurar la versión anterior.',
+        string $rollbackPlan = 'Restore the previous version.',
         bool $databaseMigrationRequired = false,
         bool $databaseMigrationReviewed = false,
         bool $configChangesRequired = false,
@@ -100,11 +100,11 @@ final class ReleaseGatekeeperTest extends TestCase
     ): DeploymentRequest {
         return new DeploymentRequest(
             id: 1,
-            title: 'Solicitud de prueba',
+            title: 'Test deployment request',
             serviceName: 'test-service',
             environment: 'production',
             version: '1.0.0',
-            description: 'Solicitud usada en tests automatizados.',
+            description: 'Deployment request used in automated tests.',
             status: $status,
             testsPassed: $testsPassed,
             rollbackPlan: $rollbackPlan,
