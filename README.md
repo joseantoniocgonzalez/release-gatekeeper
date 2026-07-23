@@ -6,6 +6,8 @@ The project models a controlled deployment flow: a release request must satisfy 
 
 It is designed to run locally with Docker and demonstrates PHP backend structure, business rules, SQLite persistence, automated tests, a JSON API and CI with GitHub Actions.
 
+**[View portfolio case study](https://joseantoniocgonzalez.org/proyectos/release-gatekeeper/)**
+
 ## Screenshots
 
 ### Deployment queue
